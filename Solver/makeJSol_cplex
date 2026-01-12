@@ -1,0 +1,15 @@
+FLAGS = -O4 -g -DWINDOWS -static -std=c++0x -fPIC -Wno-deprecated-register -DCOMPILE_WITH_CPLEX_C -DUSE_CPLEX_C -DUSE_NBD_CPLEX_C
+
+.cpp.o:
+	$(CC) -c -I./src_ll -I./src -I../Solver/include  -I$(YASOL_CPLEX_PATH)/include $(FLAGS) $<
+
+.c.o:
+	/usr/bin/clang -c -I$(YASOL_CPLEX_PATH)/include $(FLAGS) $<
+
+OBJS= src/Utilities/ExternCode/QLPReader.o   src/Utilities/Parser.o src/Utilities/QlpRelaxer.o src/Utilities/QlpStageRelaxer.o src/Utilities/Log.o src/Utilities/QlpConverter.o src/Utilities/QlpSplitter.o src/Utilities/QlpStageSolver.o src/MemoryManagement/MemoryManager.o src/ExternSolvers/QpExtSolCplexC.o src/Datastructures/numbers/QpDouble.o src/Datastructures/numbers/QpRational.o src/Datastructures/qlp/Constraint.o src/Datastructures/qlp/Qlp.o src/Datastructures/qlp/QlpMatCoeff.o src/Datastructures/components/QpObjFunc.o src/Datastructures/components/QpRhs.o src/Datastructures/components/QpVar.o src/Algorithms/qlp2lp/Qlp2Lp.o src/Algorithms/nd/NbdStageSolver.o src/Algorithms/nd/NbdMaster.o
+
+all: JSOL 
+
+JSOL:$(OBJS)
+	LIB.exe /OUT:Solver_cplex.a *.o
+

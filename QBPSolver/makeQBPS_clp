@@ -1,0 +1,15 @@
+FLAGS = -g -O4 -DWINDOWS -std=c++11 -static -DCOMPILE_WITH_CLP -DCOMPILE_WITH_CBC -DUSE_CBC -DUSE_NBD_CLP -DNO_MPI
+
+.cpp.o:
+	$(CC) -c -I./src_ll -I./src -I../Solver/include -I../Yasol/src -I$(YASOL_CLP_PATH)/CoinUtils/src -I$(YASOL_CLP_PATH)/Osi/src/Osi -I$(YASOL_CLP_PATH)/Cbc/src  -I$(YASOL_CLP_PATH)/Clp/src/OsiClp -I$(YASOL_CLP_PATH)/Clp/src $(FLAGS) $<
+
+.c.o:
+	/usr/bin/clang -c -I$(YASOL_CLP_PATH)/include $(FLAGS) $<
+
+OBJS= src/QBPSolver.o src/QBPSolver_tl.o src/QBPSolver_ctrl.o src/QBPSolver_ml.o src/cliques.o src/commprint.o src/resizer.o src/QBPSolver_All.o
+
+all: QBPS 
+
+QBPS:$(OBJS)
+	LIB.exe /OUT:QBPSolver_clp.a *.o
+

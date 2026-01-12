@@ -1,0 +1,7 @@
+you have to export your paths for coin and/or cplex.
+for a bash that can look like:
+
+export YASOL_CLP_PATH=/opt/tools/coinor_tools
+export YASOL_CPLEX_PATH=/opt/ibm/ILOG/CPLEX_Studio1261/cplex
+
+After that you start the script ./build_CPLEX.bat or ./build_CLP.bat

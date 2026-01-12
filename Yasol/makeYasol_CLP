@@ -1,0 +1,17 @@
+FLAGS =  -g -O4 -DWINDOWS -fmessage-length=0 -std=c++11 -Wno-deprecated-register -DCOMPILE_WITH_CBC -DCOMPILE_WITH_CLP -DUSE_CBC -DUSE_NBD_CLP -DNO_MPI	
+
+.cpp.o:
+	$(CC) -c -I./src_ll -I./src -I../Solver/include -I../QBPSolver/src -I../QBPSolver/src_ll -I$(YASOL_CLP_PATH)/CoinUtils/src -I$(YASOL_CLP_PATH)/Osi/src/Osi -I$(YASOL_CLP_PATH)/Cbc/src  -I$(YASOL_CLP_PATH)/Clp/src/OsiClp -I$(YASOL_CLP_PATH)/Clp/src  $(FLAGS) $<
+
+.cc.o:
+	$(CC) -c -I./src_ll -I./src -I../Solver/include -I../QBPSolver/src -I../QBPSolver/src_ll -I$(YASOL_CLP_PATH)/CoinUtils/src -I$(YASOL_CLP_PATH)/Osi/src/Osi -I$(YASOL_CLP_PATH)/Cbc/src  -I$(YASOL_CLP_PATH)/Clp/src/OsiClp -I$(YASOL_CLP_PATH)/Clp/src $(FLAGS) $<
+
+.c.o:
+	/usr/bin/clang -c -I$(YASOL_CLP_PATH)/include $(FLAGS) $<
+
+OBJS= src/CutAdder.o src/Yasol.o src/yInterface.o
+
+all: YASOL
+
+YASOL:$(OBJS)
+	$(CC) -Wl,-no_compact_unwind -O ../Solver/Solver_clp.a ../QBPSolver/QBPSolver_clp.a -L$(YASOL_CLP_PATH)/Cbc/MSVisualStudio/v10/x64-v120-Release -llibCbc -llibCbcSolver -llibOsiCbc -llibCgl -llibClp -llibCoinUtils -llibOsiClp -llibOsi -lwinmm -o Yasol_clp.exe *.o 

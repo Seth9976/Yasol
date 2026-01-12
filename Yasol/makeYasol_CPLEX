@@ -1,0 +1,19 @@
+
+FLAGS = -O4 -g -DWINDOWS -fmessage-length=0 -std=c++11 -Wno-deprecated-register  -DCOMPILE_WITH_CPLEX_C -DUSE_CPLEX_C -DUSE_NBD_CPLEX_C -DNO_MPI
+ 
+.cpp.o:
+	$(CC) -c -I./src -I../Solver/include -I$(YASOL_CPLEX_PATH)/include -I../QBPSolver/src  $(FLAGS) $<
+
+.cc.o:
+	$(CC) -c -I./src -I../Solver/include -I$(YASOL_CPLEX_PATH)/include -I../QBPSolver/src  $(FLAGS) $<
+
+.c.o:
+	/usr/bin/clang -c -I$(YASOL_CPLEX_PATH)/include $(FLAGS) $<
+
+OBJS= src/CutAdder.o src/Yasol.o src/yInterface.o 
+
+all: YASOL
+
+YASOL:$(OBJS)
+	$(CC) -v -Wl,-no_compact_unwind -O ../Solver/Solver_cplex.a ../QBPSolver/QBPSolver_cplex.a -L$(CPLEX_PATH)/bin/x64_win64    -L$(YASOL_CPLEX_PATH)/lib/x64_windows_vs2013/stat_mda/    -L/usr/local/lib/ -lcplex1261 -lilocplex -lwinmm  -o Yasol_cplex.exe *.o
+

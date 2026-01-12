@@ -1,0 +1,14 @@
+FLAGS = -O4 -g -DWINDOWS -std=c++11 -static -DCOMPILE_WITH_CPLEX_C -DUSE_CLPEX_C -DUSE_NBD_CPLEX_C -DNO_MPI
+ 
+.cpp.o:
+	$(CC) -c -I./src -I../Solver/include -I$(YASOL_CPLEX_PATH)/include -I../Yasol/src  $(FLAGS) $<
+
+.c.o:
+	/usr/bin/clang -c -I$(YASOL_CPLEX_PATH)/include  $(FLAGS) $<
+
+OBJS= src/QBPSolver.o src/QBPSolver_tl.o src/QBPSolver_ctrl.o src/QBPSolver_ml.o src/cliques.o src/commprint.o src/resizer.o src/QBPSolver_All.o
+
+all: QBPS 
+
+QBPS:$(OBJS)
+	LIB.exe /OUT:QBPSolver_cplex.a *.o
